@@ -1,0 +1,29 @@
+Package: yulabdoc
+Title: A Lightweight 'Quarto' Theme for 'YuLab' Package Documentation
+Version: 0.1.0
+Authors@R: c(
+    person("Guangchuang", "Yu", email = "guangchuangyu@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-6485-8781")))
+Description: Provides a lightweight 'Quarto' theme for the vignettes and
+    documentation of 'YuLab' packages. A package opts in by naming the
+    'yulabdoc' vignette engine in its Quarto vignette; the engine applies a
+    shared stylesheet, brand strip and footer at build time, so no theme files
+    are copied into the downstream package.
+Depends:
+    R (>= 4.1.0)
+Imports:
+    knitr,
+    quarto,
+    tools,
+    utils
+Suggests:
+    testthat (>= 3.0.0)
+License: Artistic-2.0
+URL: https://yulab-smu.top/
+BugReports: https://github.com/YuLab-SMU/yulabdoc/issues
+Encoding: UTF-8
+VignetteBuilder: yulabdoc
+ByteCompile: true
+Roxygen: list(markdown = TRUE)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

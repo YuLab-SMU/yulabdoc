@@ -1,0 +1,176 @@
+---
+title: "YuLab document theme"
+subtitle: "A light, modern Quarto theme for YuLab packages"
+author: "Guangchuang Yu\\
+
+        School of Basic Medical Sciences, Southern Medical University"
+date: today
+format:
+  html:
+    toc: true
+    toc-title: "On this page"
+    toc-depth: 2
+vignette: >
+  %\VignetteIndexEntry{YuLab document theme}
+  %\VignetteEngine{yulabdoc::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+This page is rendered with the theme it documents. The theme is a thin layer
+on top of Quarto's `cosmo` theme: it keeps the typography and palette of the
+group's earlier hand-written vignette styles, while leaving the layout and
+components — table of contents, callouts, tabsets, code copy buttons, responsive
+figures — to Quarto itself.
+
+## Typography and prose
+
+The theme uses a slightly larger body size (17px), generous line height and a
+comfortable measure, so a vignette reads like a short technical note rather than
+a wall of text. Inline code such as `geom_edge()`, `yulab.utils` or a path like
+`vignettes/ggtangle.qmd` sits on a quiet tinted chip.
+
+### Headings and links
+
+Second-level headings get a thin rule underneath; third-level headings use the
+YuLab blue to mark subsections without shouting. Links, like the
+[YuLab website](https://yulab-smu.top), are blue with a soft underline that
+becomes solid on hover.
+
+- A bulleted list is compact, with just enough space between items.
+- Bold text such as **grammar of graphics** is reserved for emphasis.
+- Inline math, e.g. $p = 0.001$, uses the same text colour as the body.
+
+1. Numbered lists work the same way.
+2. They are useful for recipes and short procedures.
+
+> The theme is intentionally small: a single SCSS file, a brand strip and a
+> small R package. A package opts in by pointing its vignette engine at the
+> theme package — nothing is copied into each repository.
+
+## Code
+
+Code blocks are the centre of an R package vignette. They get a soft background,
+rounded corners, a subtle border and a copy button, with syntax colours led by
+the same blue as the rest of the page.
+
+```{r}
+#| eval: false
+library(ggtangle)
+
+ggplot(net, layout = net_layout) +
+  geom_edge(aes(color = type), linewidth = .6) +
+  geom_point(aes(fill = selected), shape = 21, size = 4) +
+  scale_fill_manual(values = c(`TRUE` = "#2f6db5", `FALSE` = "#c9d2db"))
+```
+
+Output blocks use the same soft card treatment, so code and its result read as
+one unit:
+
+```{r}
+x <- c(2, 3, 5, 7, 11)
+mean(x)
+```
+
+## Callouts and tabsets
+
+Quarto's components are kept — they are only restyled to match the theme.
+
+::: {.callout-note}
+Callouts stay close to Quarto's defaults: a quiet tinted card, a coloured
+left edge and the standard icon. Notes use the YuLab blue.
+:::
+
+::: {.callout-tip}
+The vignette engine sets `embed-resources: true`, so the vignette HTML is a
+single self-contained file with no network dependency at check time.
+:::
+
+::: {.callout-warning}
+Keep web fonts and remote scripts out of the theme. CRAN builds should not
+depend on a network connection at check time.
+:::
+
+::: {.panel-tabset}
+
+## Vignette engine
+
+```{.yaml}
+vignette: >
+  %\VignetteIndexEntry{ggtangle introduction}
+  %\VignetteEngine{yulabdoc::html}
+  %\VignetteEncoding{UTF-8}
+```
+
+## DESCRIPTION
+
+```text
+VignetteBuilder: yulabdoc
+Suggests: yulabdoc
+```
+
+:::
+
+## Tables and figures
+
+Tables use thin rules instead of a grid, with a slightly heavier line under the
+header. The theme follows the same palette as the figures, so text and graphics
+belong to the same page.
+
+: YuLab packages and their focus. {#tbl-yulab}
+
+| Package | Focus |
+|:--|:--|
+| `ggtangle` | Networks with the grammar of graphics |
+| `ggimage` | Images as ggplot2 layers |
+| `ggbreak` | Scale breaks for ggplot2 |
+| `seqcombo` | Visualising genetic reassortment |
+| `yulab.utils` | Shared utilities for YuLab packages |
+
+```{r}
+#| label: fig-scatter
+#| fig-cap: "A simple scatter plot drawn with base R: points use the YuLab blue and the fitted line the warm gold accent."
+#| fig-width: 6
+#| fig-height: 3.4
+set.seed(1)
+x <- rnorm(60)
+y <- x + rnorm(60, sd = .6)
+
+par(mar = c(4, 4, 1, 1))
+plot(x, y, pch = 21, bg = "#2f6db5", col = "white", cex = 1.4,
+     xlab = "x", ylab = "y", las = 1, bty = "l",
+     col.axis = "#667085", col.lab = "#1f2937", fg = "#c9d2db")
+abline(lm(y ~ x), col = "#b58b3a", lwd = 2)
+```
+
+## Using the theme
+
+A package opts in by naming the theme's vignette engine in its `.qmd`:
+
+```{.yaml}
+---
+title: "ggtangle: Draw Network with Data"
+format:
+  html:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{ggtangle introduction}
+  %\VignetteEngine{yulabdoc::html}
+  %\VignetteEncoding{UTF-8}
+---
+```
+
+and listing the theme package in `DESCRIPTION`:
+
+```text
+VignetteBuilder: yulabdoc
+Suggests: yulabdoc
+```
+
+The engine supplies the theme, brand strip, footer and `embed-resources: true`
+at build time; ordinary Quarto options such as `toc`, `fig-width` and
+`fig-cap` continue to work. The engine's `theme` overrides any `theme:` in the
+document, so adopters should remove the old `theme:` and `css:` lines when
+migrating.
+
+For Quarto documents outside the vignette build, such as `README.qmd`, use
+`yulabdoc::render("README.qmd")`, which applies the same theme.
