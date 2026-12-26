@@ -1,3 +1,8 @@
+# yulabdoc 0.1.1
+
++ remove empty `href` attributes from rendered HTML, fixing the CRAN URL check
+  ("Empty URL") for vignettes that use Quarto tabsets (2026-12-21, Mon)
+
 # yulabdoc 0.1.0
 
 + initial version: a lightweight 'Quarto' theme for 'YuLab' packages (2026-12-20, Sun)

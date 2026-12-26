@@ -20,6 +20,23 @@ test_that("the html vignette engine is registered", {
   expect_equal(eng$pattern, "[.]qmd$")
 })
 
+test_that("empty href attributes are removed from rendered HTML", {
+  html <- tempfile(fileext = ".html")
+  on.exit(unlink(html), add = TRUE)
+  writeLines(c(
+    "<a class=\"nav-link\" href>Tab</a>",
+    "<a href=\"\">Empty</a>",
+    "<a href=\"https://example.org\">Link</a>"
+  ), html)
+
+  yulabdoc:::fix_empty_hrefs(html)
+  txt <- paste(readLines(html, warn = FALSE), collapse = "\n")
+
+  expect_false(grepl("href>", txt, fixed = TRUE))
+  expect_false(grepl("href=\"\"", txt, fixed = TRUE))
+  expect_true(grepl("href=\"https://example.org\"", txt, fixed = TRUE))
+})
+
 test_that("render() applies the YuLab theme", {
   skip_on_cran()
   skip_if_not_installed("quarto")

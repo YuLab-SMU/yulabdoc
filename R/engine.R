@@ -5,7 +5,9 @@ weave_yulab <- function(file, driver, syntax, encoding = "", quiet = FALSE, ...)
     metadata = yulab_metadata(),
     quiet = isTRUE(quiet)
   )
-  invisible(sub("[.]qmd$", ".html", file))
+  output <- sub("[.]qmd$", ".html", file)
+  fix_empty_hrefs(output)
+  invisible(output)
 }
 
 tangle_yulab <- function(file, ..., encoding = "UTF-8", quiet = FALSE) {

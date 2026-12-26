@@ -34,6 +34,26 @@ yulab_metadata <- function() {
   )
 }
 
+# Quarto's tabset navigation is emitted as `<a ... href>` with an empty href.
+# CRAN's URL check reads every `<a href>` and reports the empty value as
+# "Empty URL", so drop empty href attributes from rendered documents.
+fix_empty_hrefs <- function(file) {
+  if (!file.exists(file)) {
+    return(invisible(file))
+  }
+  txt <- paste(readLines(file, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  fixed <- gsub(
+    "(<a\\b[^>]*?)\\s+href(?:\\s*=\\s*(?:\"[\\s]*\"|'[\\s]*'))?(?=[\\s>])",
+    "\\1",
+    txt,
+    perl = TRUE
+  )
+  if (!identical(fixed, txt)) {
+    writeLines(fixed, file, useBytes = TRUE)
+  }
+  invisible(file)
+}
+
 #' Render a Quarto document with the YuLab theme
 #'
 #' Use this for Quarto documents that are not package vignettes, such as
@@ -65,5 +85,13 @@ render <- function(input = ".", ..., metadata = NULL, quiet = TRUE) {
     quiet = quiet,
     ...
   )
+  outputs <- if (dir.exists(input)) {
+    list.files(input, pattern = "[.]html$", full.names = TRUE)
+  } else {
+    sub("[.][qQ][mM][dD]$", ".html", input)
+  }
+  for (out in outputs) {
+    fix_empty_hrefs(out)
+  }
   invisible(NULL)
 }
